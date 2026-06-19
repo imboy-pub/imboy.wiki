@@ -11,17 +11,18 @@ FAILED=()
 
 push_remote() {
   local remote="$1"
-  if git push "$remote" "$LOCAL_BRANCH:$REMOTE_BRANCH" -f; then
-    echo "✓ $remote"
+  local target="$2"
+  if git push "$remote" "$LOCAL_BRANCH:$target" -f; then
+    echo "✓ $remote ($target)"
   else
     echo "✗ $remote FAILED"
     FAILED+=("$remote")
   fi
 }
 
-push_remote github
-push_remote gitcode
-push_remote gitee
+push_remote github master    # GitHub wiki 读 master
+push_remote gitcode main     # GitCode wiki HEAD 指向 main
+push_remote gitee master     # Gitee wiki 读 master
 
 if [ ${#FAILED[@]} -gt 0 ]; then
   echo ""
