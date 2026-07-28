@@ -1,72 +1,51 @@
 # IMBoy Wiki
 
-> **开箱即用的企业私有化即时通讯平台**  
-> Erlang/OTP 28 · Flutter 3.8 · React 19 · PostgreSQL 18 · E2EE · Docker / Kubernetes
+> Wiki 是面向用户和运维的短入口，不是后端协议、内部架构或审计证据的第二份真源。
 
----
+## 先看这里
 
-## 快速导航
+| 目标 | 入口 |
+|---|---|
+| 快速部署 | [快速开始](Quick-Start) |
+| 查看系统要求 | [系统要求](System-Requirements) |
+| 配置服务 | [配置说明](Configuration) |
+| 生产升级 | [升级指南](Upgrade-Guide) |
+| Kubernetes | [Kubernetes 部署](Deployment-Kubernetes) |
+| 常见问题 | [FAQ](FAQ) |
+| API 对接 | [API 概览](API-Overview) |
+| 移动端构建 | [移动客户端](Mobile-Client) |
+| 参与贡献 | [贡献指南](Contributing) |
 
-| 主题 | 说明 |
-|------|------|
-| [快速开始](Quick-Start) | 5 分钟 Docker Compose 部署完整服务栈 |
-| [系统要求](System-Requirements) | 服务器、数据库、依赖版本要求 |
-| [配置说明](Configuration) | 环境变量、sys.config、运行时覆盖 |
-| [端对端加密 E2EE](E2EE-Encryption) | 加密原理、启用方法、客户端验证 |
-| [管理后台](Admin-Console) | 用户、群组、频道、权限管理 |
-| [移动客户端](Mobile-Client) | iOS / Android 构建与配置 |
-| [API 概览](API-Overview) | REST + WebSocket 接口说明 |
-| [Kubernetes 部署](Deployment-Kubernetes) | Helm Chart 集群部署指南 |
-| [升级指南](Upgrade-Guide) | 版本升级与数据库迁移 |
-| [FAQ](FAQ) | 常见问题与解答 |
-| [贡献指南](Contributing) | 如何参与开源贡献 |
+## 官方技术文档
 
----
+完整教程、部署手册、API 契约、E2EE 规范和合规说明以 [IMBoy Docs](https://imboy-pub.github.io/imboy/) 为准。
 
-## 项目概览
+常用页面：
 
-```
-imboy.pub/
-├── imboy/               # Erlang/OTP 后端（本仓库）
-├── imboyapp/            # Flutter 移动端
-├── imboy-admin-frontend/# React 管理后台
-└── imboy.wiki/          # 本 Wiki（同步至三平台）
-```
+- [Day-1 部署](https://imboy-pub.github.io/imboy/guides/operations/deployment/day1-quickstart)
+- [生产部署手册](https://imboy-pub.github.io/imboy/guides/operations/deployment/deployment)
+- [E2EE 协议规范](https://imboy-pub.github.io/imboy/reference/e2ee-protocol-specification)
+- [REST API 目录](https://imboy-pub.github.io/imboy/reference/rest-api-v1-catalog)
+- [WebSocket 协议](https://imboy-pub.github.io/imboy/reference/ws-protocol-contract)
 
-### 核心能力
+## 项目定位
 
-- **E2EE 端对端加密** — RSA-OAEP-256 密钥协商 + AES-256-GCM 消息加密，服务端零明文
-- **WebSocket 实时通讯** — QoS 四次重试保障、离线消息持久化、客户端 ACK
-- **C2C / C2G 消息** — 单聊、群聊、广播频道全覆盖
-- **Garage S3 附件直传** — 预签名 URL，文件不经过应用服务器
-- **多端同步** — iOS · Android · Web 三端体验一致
-- **私有化部署** — Docker Compose 单文件启动，Helm Chart 支持 Kubernetes
+IMBoy 是可私有化部署的即时通讯平台，提供 REST、WebSocket、C2C/C2G 消息、可选 E2EE、附件存储和管理后台。
 
-### 技术栈
+当前 E2EE 事实：C2C 新会话默认使用 **Olm（X3DH + Double Ratchet）**，群聊使用 **Megolm**；RSA-OAEP 仅用于历史消息解密，不是新消息的默认加密方案。
 
-| 层级 | 技术 |
-|------|------|
-| 后端 | Erlang/OTP 28 + Cowboy 2.10 |
-| 数据库 | PostgreSQL 18 + TimescaleDB + pgcrypto |
-| 移动端 | Flutter 3.8 / Dart（Riverpod + go_router） |
-| 管理后台 | React 19 + Vite + Radix UI + TanStack Query |
-| 部署 | Docker Compose / Helm / Caddy |
-| 可观测性 | Prometheus + Grafana + Loki |
+## 代码仓库
 
----
+| 模块 | 代码仓库/目录 |
+|---|---|
+| 后端 | [imboy](https://github.com/imboy-pub/imboy) |
+| Flutter 客户端 | [imboy-flutter](https://github.com/imboy-pub/imboy-flutter) |
+| React 管理后台 | [imboy-admin-frontend](https://github.com/imboy-pub/imboy-admin-frontend)，本地工作区目录为 `imboyadmin/` |
+| JS SDK | [imboy-sdk-js](https://github.com/imboy-pub/imboy-sdk-js) |
+| 数据库迁移库 | [erlang_migrate](https://gitee.com/imboy-pub/erlang_migrate) |
 
-## 开源地址
+## 维护边界
 
-| 平台 | 地址 |
-|------|------|
-| GitHub | https://github.com/imboy-pub |
-| GitCode | https://gitcode.com/imboy |
-| Gitee | https://gitee.com/imboy-pub |
-| 移动端下载 | https://www.pgyer.com/imboy |
-
----
-
-## 许可证
-
-本项目采用 **木兰宽松许可证 第2版（MulanPSL-2.0）** 开源。  
-Copyright © 2020-2060 IMBoy [imboy.pub](https://imboy.pub)
+- Wiki 只维护短步骤、FAQ 和入口链接。
+- API、部署环境变量、协议算法发生变化时，先更新主仓库文档，再更新本 Wiki 的摘要。
+- 不在 Wiki 中写入生产域名、真实密钥、个人信息或未经验证的默认账号。

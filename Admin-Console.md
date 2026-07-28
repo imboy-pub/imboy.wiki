@@ -1,106 +1,26 @@
 # 管理后台
 
-管理后台（`imboy-admin-frontend`）是 React 19 + Radix UI 构建的 Web 应用，用于日常运营和系统配置。
+> 管理后台是 React/TypeScript 应用。工作区目录为 `imboyadmin/`，GitHub 仓库名称仍为 [imboy-admin-frontend](https://github.com/imboy-pub/imboy-admin-frontend)。
 
-**访问地址：** `https://yourdomain.com/admin`
+## 访问
 
----
+生产访问地址由部署时的域名和反向代理配置决定，通常为独立的管理域名或 `/admin` 路径。不要把 Wiki 中的示例域名当作真实地址。
 
-## 登录
+## 功能范围
 
-首次部署时，系统会在启动日志中输出超级管理员的初始密码：
+- 用户、好友、群组和频道管理；
+- 消息、举报和运营数据查看；
+- 系统配置、权限和 License 管理；
+- Prometheus/Grafana 可观测性入口（若部署栈已启用）。
 
-```bash
-docker compose logs imboy | grep "initial admin password"
-```
+## 安全要求
 
-登录后立即在「系统设置 → 账号安全」中修改密码。
+- 使用 HTTPS，管理员账号启用强密码和最小权限。
+- 不在浏览器、截图、Issue 或 Wiki 中暴露管理 token。
+- 管理接口的实际认证方式以当前后台和后端 API 契约为准，不要依赖旧的 `X-Admin-Token` 示例。
 
----
+## 相关入口
 
-## 功能模块
-
-### 用户管理
-
-| 功能 | 说明 |
-|------|------|
-| 用户列表 | 搜索、筛选、查看用户详情 |
-| 封禁 / 解封 | 临时或永久限制账号 |
-| 强制下线 | 踢出指定设备的 WebSocket 连接 |
-| 重置密码 | 生成临时密码并通知用户 |
-| 用户标签 | 为用户打标签便于分组管理 |
-
-### 群组管理
-
-| 功能 | 说明 |
-|------|------|
-| 群组列表 | 查看所有群，支持名称/ID 搜索 |
-| 成员管理 | 添加/移除成员，更改角色 |
-| 解散群组 | 删除群并通知所有成员 |
-| 消息审计 | 查看群内历史消息（需开启 `msg_archive_enabled`） |
-
-### 消息管理
-
-| 功能 | 说明 |
-|------|------|
-| 消息搜索 | 按关键词、用户、时间范围搜索 |
-| 消息撤回 | 管理员强制撤回任意消息 |
-| 违规内容 | 查看已触发内容过滤规则的消息 |
-
-### 系统设置
-
-| 设置项 | 说明 |
-|--------|------|
-| E2EE 模式 | `disabled` / `optional` / `required` |
-| 消息归档 | 开关永久归档（TimescaleDB） |
-| 速率限制 | 单用户每分钟最大消息数 |
-| 注册方式 | 开放注册 / 邀请码注册 / 仅管理员创建 |
-| 文件上传限制 | 单文件最大体积 |
-| 离线消息保留 | 离线消息保留天数 |
-
-### License 管理
-
-| 功能 | 说明 |
-|------|------|
-| License 状态 | 查看当前版本、到期时间、配额使用 |
-| 上传 License | 替换或续期 License 文件 |
-| 配额告警 | 用户数超过 License 上限时告警 |
-
----
-
-## 数据统计
-
-> 需要 Prometheus + Grafana 已运行（默认在 `docker-compose.prod.yml` 中已包含）。
-
-- **活跃用户**：DAU / MAU 趋势图
-- **消息量**：每小时/天消息量折线图
-- **WebSocket 连接数**：实时在线连接数
-- **存储用量**：附件存储 Garage 用量
-
-Grafana 面板地址：`https://yourdomain.com:3000`（或配置反向代理）
-
----
-
-## 权限管理
-
-后台支持多管理员，角色：
-
-| 角色 | 权限 |
-|------|------|
-| 超级管理员 | 全部权限（包括删除其他管理员） |
-| 普通管理员 | 用户/群组管理，不含系统配置 |
-| 只读 | 查看所有数据，不可操作 |
-
-在「系统设置 → 管理员」中管理账号和角色。
-
----
-
-## API 文档入口
-
-管理后台内置 Swagger UI，访问：
-
-```
-https://yourdomain.com/api/docs
-```
-
-所有管理接口均需 `X-Admin-Token` 请求头（在设置中生成）。
+- [生产部署](https://imboy-pub.github.io/imboy/guides/operations/deployment/deployment)
+- [API 参考](API-Overview)
+- [后台源码](https://github.com/imboy-pub/imboy-admin-frontend)
