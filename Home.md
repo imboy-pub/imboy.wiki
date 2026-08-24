@@ -32,7 +32,7 @@
 
 IMBoy 是可私有化部署的即时通讯平台，提供 REST、WebSocket、C2C/C2G 消息、可选 E2EE、附件存储和管理后台。
 
-当前 E2EE 事实：C2C 新会话默认使用 **Olm（X3DH + Double Ratchet）**，群聊使用 **Megolm**；RSA-OAEP 仅用于历史消息解密，不是新消息的默认加密方案。
+当前 E2EE 事实：部署策略开启 E2EE（`e2ee_mode=required/compliance`）后，C2C 新会话使用 **Olm（X3DH + Double Ratchet）**、群聊使用 **Megolm**；出厂默认（community=optional / enterprise=disabled）下消息明文，需管理后台开启。RSA-OAEP 仅用于历史消息解密，不是新消息的默认加密方案。附件加密自 2026-08 客户端新版起随 E2EE 会话启用。
 
 ## 代码仓库
 

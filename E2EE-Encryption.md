@@ -14,7 +14,7 @@
 
 ## 使用建议
 
-1. 在受支持的客户端中启用 E2EE。
+1. 在**部署策略已开启 E2EE**（管理后台 `e2ee_mode=required/compliance` 或 `storage_mode=secure_e2ee/compliance_e2ee`）的实例中，客户端会自动对单聊/群聊消息加密；出厂默认（community=optional / enterprise=disabled）下消息为明文，需管理员在管理后台开启。
 2. 首次建立会话后，通过安全码或其他带外方式核验设备身份。
 3. 更换设备前，先完成密钥备份或设备迁移。
 4. 不要把私钥、恢复材料或设备标识提交到 Issue、日志或 Wiki。
