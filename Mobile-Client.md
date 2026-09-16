@@ -4,7 +4,7 @@
 
 ## 下载
 
-- [蒲公英测试包](https://www.pgyer.com/imboy-app)
+- [Loadly 测试包](https://loadly.io/imboyapp)
 - [GitHub Releases](https://github.com/imboy-pub/imboy-flutter/releases)
 
 ## 本地运行
