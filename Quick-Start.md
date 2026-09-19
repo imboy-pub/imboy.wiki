@@ -4,18 +4,22 @@
 
 ## 生产部署
 
-前置条件：Linux 服务器、Docker 24+、`docker compose` 插件、可用域名，以及公网可访问的 80/443 端口。生产环境必须使用强密钥，不要使用示例值。
+前置条件：Linux 服务器（Debian 13 基准）、Docker 24+ 与 Compose v2.23.1+、双域名，以及公网可访问的 80/443 端口。生产环境必须使用强密钥，不要使用示例值。
+
+开源社区版（随仓库分发的编排）：
 
 ```bash
 git clone https://github.com/imboy-pub/imboy.git
 cd imboy/deploy
 cp .env.example .env
-$EDITOR .env
-bash preflight.sh --docker
-docker compose -f docker-compose.prod.yml up -d
-docker compose -f docker-compose.prod.yml ps
-docker compose -f docker-compose.prod.yml logs -f imboy_backend
+$EDITOR .env          # 填写域名、数据库口令等必需项；内部密钥可由 install.sh 自动补齐
+bash preflight.sh --edition community
+bash install.sh --edition community
+docker compose -f docker-compose.community.yml ps
+docker compose -f docker-compose.community.yml logs -f imboy_backend
 ```
+
+商务版编排（`docker-compose.prod.yml` 等）不随开源仓分发，通过官方渠道获取后放入 `deploy/` 再部署；`install.sh --edition business` 会在文件缺失时提示。
 
 部署前请确认：
 

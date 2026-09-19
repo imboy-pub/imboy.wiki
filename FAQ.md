@@ -2,11 +2,11 @@
 
 ## 部署失败怎么办？
 
-先查看服务状态和后端日志：
+先查看服务状态和后端日志（社区版编排如下；商务版用户请替换为交付的编排文件）：
 
 ```bash
-docker compose -f docker-compose.prod.yml ps
-docker compose -f docker-compose.prod.yml logs --tail=200 imboy_backend
+docker compose -f docker-compose.community.yml ps
+docker compose -f docker-compose.community.yml logs --tail=200 imboy_backend
 ```
 
 再对照 [Day-1 部署](https://imboy-pub.github.io/imboy/guides/operations/deployment/day1-quickstart) 检查 Docker、环境变量、数据库、域名和端口。

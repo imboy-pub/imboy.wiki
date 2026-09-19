@@ -4,23 +4,23 @@
 
 ## 生产环境
 
-- Linux 服务器；
-- Docker 24+ 与 `docker compose` 插件；
-- PostgreSQL 及项目要求的扩展；
-- 可用的对象存储（生产部署默认使用 Garage/S3 兼容接口）；
-- 域名、TLS 证书，以及可访问的 80/443 端口；
-- 生产建议至少 8 GB 内存、20 GB 可用磁盘，实际容量按用户数、消息和附件增长评估。
+- Linux 服务器（Debian 13 基准）；
+- Docker 24+ 与 Compose v2.23.1+（configs 内联需要）；
+- PostgreSQL 及项目要求的扩展（生产镜像使用项目自维护的 PG 18 镜像，已内置 pg_jieba、TimescaleDB、pgvector、postgis 等扩展）；
+- 可用的对象存储（部署栈默认使用 Garage/S3 兼容接口）；
+- 双域名（API 与管理后台）、TLS 证书，以及可访问的 80/443 端口；反向代理为 Nginx；
+- 核心栈最低 4 GB 内存、10 GB 磁盘，建议 8 GB / 20 GB；启用 Uptrace 观测后最低 8 GB / 20 GB、建议 16 GB / 40 GB。
 
 ## 开发环境
 
-- Erlang/OTP 28+、GNU Make、Docker；
+- Erlang/OTP 28+（生产后端镜像为 Erlang/OTP 29）、GNU Make、Docker；
 - Flutter/Dart 3.8+；
 - Android/iOS 真机用于功能和集成验证；
 - Git，以及项目要求的 Node/bun 工具链（按对应仓库 README）。
 
 ## 端口和域名
 
-不要直接套用旧 Wiki 中的固定端口。生产端口、内部服务端口和反向代理路径以当前 `docker-compose.prod.yml`、`.env.example` 和 Caddy/Nginx 配置为准。
+不要直接套用旧 Wiki 中的固定端口。生产端口、内部服务端口和反向代理路径以当前 `docker-compose.community.yml`（社区版）或交付的商务版编排、`.env.example` 和 Nginx 配置为准。
 
 ## 继续阅读
 

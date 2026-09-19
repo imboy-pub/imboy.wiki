@@ -5,8 +5,8 @@
 ## 先确认
 
 1. 阅读 [生产部署手册](https://imboy-pub.github.io/imboy/guides/operations/deployment/deployment)。
-2. 检查仓库 [deploy/](https://github.com/imboy-pub/imboy/tree/main/deploy) 当前是否提供对应 Helm Chart、镜像和配置模板。
-3. 准备 PostgreSQL、对象存储、TLS、Secret、备份和监控方案。
+2. 仓库提供实验性 Helm Chart（`deploy/helm/`）：**实验性质、不在交付支持范围内**——backend 副本数固定为 1、后端 HPA 默认关闭，不得据此承诺水平扩展；参数与限制以 [Chart README](https://github.com/imboy-pub/imboy/blob/main/deploy/helm/README.md) 为准。单机 Docker Compose 是当前受支持的部署形态。
+3. 准备外部 PostgreSQL、对象存储、TLS、Secret、备份和监控方案。
 4. 先在测试集群验证迁移、健康检查、滚动升级和回滚，再进入生产。
 
 ## 生产检查清单
