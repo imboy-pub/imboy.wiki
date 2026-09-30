@@ -25,7 +25,6 @@
 - [Day-1 部署](https://imboy-pub.github.io/imboy/guides/operations/deployment/day1-quickstart)
 - [生产部署手册](https://imboy-pub.github.io/imboy/guides/operations/deployment/deployment)
 - [E2EE 协议规范](https://imboy-pub.github.io/imboy/reference/e2ee-protocol-specification)
-- [核心概念与术语表](https://imboy-pub.github.io/imboy/concepts/)
 - [REST API 目录](https://imboy-pub.github.io/imboy/reference/rest-api-v1-catalog)
 - [WebSocket 协议](https://imboy-pub.github.io/imboy/reference/ws-protocol-contract)
 

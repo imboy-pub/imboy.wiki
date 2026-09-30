@@ -4,7 +4,7 @@
 
 ## 生产部署
 
-前置条件：Linux 服务器（Debian 13 基准）、Docker 24+ 与 Compose v2.23.1+、双域名，以及公网可访问的 80/443 端口。生产环境必须使用强密钥，不要使用示例值。
+前置条件：Linux 服务器（Debian 13 基准）、Docker 24+ 与 Compose v2.23.1+、五个必填域名（API、管理后台、客服组件 CS_WIDGET、RTC、TURN，两两不同），以及公网可访问的 80/443 端口。生产环境必须使用强密钥，不要使用示例值。
 
 开源社区版（随仓库分发的编排）：
 
@@ -12,7 +12,7 @@
 git clone https://github.com/imboy-pub/imboy.git
 cd imboy/deploy
 cp .env.example .env
-$EDITOR .env          # 填写域名、数据库口令等必需项；内部密钥可由 install.sh 自动补齐
+$EDITOR .env          # 填写五个必填域名（两两不同；IMBOY_BASE_URL 必须恰为 https://<CS_WIDGET_DOMAIN>）、数据库口令等必需项
 bash preflight.sh --edition community
 bash install.sh --edition community
 docker compose -f docker-compose.community.yml ps
@@ -23,6 +23,7 @@ docker compose -f docker-compose.community.yml logs -f imboy_backend
 
 部署前请确认：
 
+- 若安装时创建超管（`install.sh --admin-phone ...`），须先 `export IMBOY_CTL_COOKIE=<所部署镜像 vm.args 的 -setcookie 值>`（社区 GHCR 镜像为 `imboy_local_dev_only`；安装器已不内置样例值）。不传 `--admin-phone` 则无需此项；
 - PostgreSQL、附件存储、JWT、管理后台 Cookie 等必需配置已填写；
 - 域名和 TLS 配置指向当前服务器；
 - 已完成数据库备份与恢复策略；

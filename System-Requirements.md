@@ -8,7 +8,7 @@
 - Docker 24+ 与 Compose v2.23.1+（configs 内联需要）；
 - PostgreSQL 及项目要求的扩展（生产镜像使用项目自维护的 PG 18 镜像，已内置 pg_jieba、TimescaleDB、pgvector、postgis 等扩展）；
 - 可用的对象存储（部署栈默认使用 Garage/S3 兼容接口）；
-- 双域名（API 与管理后台）、TLS 证书，以及可访问的 80/443 端口；反向代理为 Nginx；
+- 五个必填域名（API、管理后台、客服组件 CS_WIDGET、RTC、TURN，两两不同；启用 Uptrace 观测另需 UPTRACE_DOMAIN）、TLS 证书，以及可访问的 80/443 端口；反向代理为 Nginx；
 - 核心栈最低 4 GB 内存、10 GB 磁盘，建议 8 GB / 20 GB；启用 Uptrace 观测后最低 8 GB / 20 GB、建议 16 GB / 40 GB。
 
 ## 开发环境
