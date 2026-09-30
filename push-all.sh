@@ -3,8 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"       # 脚本与远端交互必须在本仓内执行，不依赖调用方 cwd
 
-LOCAL_BRANCH="${1:-main}"
-REMOTE_BRANCH="master"   # GitHub/Gitee/GitCode wiki 默认读取 master
+LOCAL_BRANCH="${1:-main}"   # 目标分支按平台不同：GitHub/Gitee=master、GitCode=main（见下方 push_remote 调用）
 
 echo "Pushing wiki ($LOCAL_BRANCH -> $REMOTE_BRANCH) to all platforms..."
 

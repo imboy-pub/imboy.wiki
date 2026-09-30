@@ -13,7 +13,7 @@
 
 ## 开发环境
 
-- Erlang/OTP 28+（生产后端镜像为 Erlang/OTP 29）、GNU Make、Docker；
+- Erlang/OTP 28+（生产后端镜像同为 OTP 28，见 `release.yml` 的 erlang:28 builder 阶段）、GNU Make、Docker；
 - Flutter/Dart 3.8+；
 - Android/iOS 真机用于功能和集成验证；
 - Git，以及项目要求的 Node/bun 工具链（按对应仓库 README）。
