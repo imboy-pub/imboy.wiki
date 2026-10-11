@@ -19,6 +19,12 @@
 - `.env`、私钥、数据库密码和真实域名不应提交到任何仓库。
 - 修改配置后重新执行前置检查，并查看后端启动日志。
 
+## TSID V10
+
+五个有效覆盖变量：IMBOY_TSID_DC_ID、IMBOY_TSID_NODE_ID、IMBOY_TSID_DC_BITS、IMBOY_TSID_CAPACITY_WAIT_TIMEOUT_MS、IMBOY_TSID_MAX_CLOCK_DRIFT_MS。默认1/1/3/100ms/5000ms以主仓模板和实现为准。
+
+DC+Node组合须在所有发号实例间唯一；无持久化不保证同毫秒重启、跨重启回拨或同NodeId多实例唯一。旧state/store/bootstrap/fence配置不属于当前合同，见[TSID摘要](TSID)。
+
 ## 定时任务（ecron）
 
 周期作业统一在 `config/sys.config.example` 的 `{ecron, [...]}` 段定义（附件孤儿/待确认清理、B-06 支付对账、ops 周报、教学域 AI Worker/回收器等）。

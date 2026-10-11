@@ -9,6 +9,7 @@
 | 快速部署 | [快速开始](Quick-Start) |
 | 查看系统要求 | [系统要求](System-Requirements) |
 | 配置服务 | [配置说明](Configuration) |
+| TSID与ID风险 | [TSID V10](TSID) |
 | 生产升级 | [升级指南](Upgrade-Guide) |
 | Kubernetes | [Kubernetes 部署](Deployment-Kubernetes) |
 | 常见问题 | [FAQ](FAQ) |

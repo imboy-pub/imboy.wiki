@@ -27,6 +27,10 @@ docker compose -f docker-compose.community.yml logs --tail=200 imboy_backend
 
 先备份，再阅读 [升级指南](Upgrade-Guide) 和主仓库的升级手册；不要直接套用旧版本 SQL。
 
+## TSID能保证任意重启后不重复吗？
+
+不能。V10没有持久化Cursor/Fence，同毫秒重启、跨重启回拨和同NodeId多实例都可能碰撞。跨Namespace同值则是合法行为，关联必须带业务域。具体配置与失败处理见[TSID V10](TSID)，不能通过移除数据库主键约束解决碰撞。
+
 ## 如何报告问题？
 
 请通过 [GitHub Issues](https://github.com/imboy-pub/imboy/issues) 提供版本、部署方式、最小复现步骤和脱敏日志。安全漏洞不要公开提交，按仓库 [SECURITY.md](https://github.com/imboy-pub/imboy/blob/main/SECURITY.md) 流程处理。
