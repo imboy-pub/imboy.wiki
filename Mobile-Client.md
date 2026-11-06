@@ -28,4 +28,4 @@ flutter run -d <真机设备ID>
 
 - [移动端文档入口](https://github.com/imboy-pub/imboy-flutter/blob/main/docs/README.md)
 - [功能状态](https://github.com/imboy-pub/imboy-flutter/blob/main/docs/reference/feature-status.md)
-- [测试清单](https://github.com/imboy-pub/imboy-flutter/blob/main/docs/qa/full-app-test-checklist.md)
+- [测试文档](https://github.com/imboy-pub/imboy-flutter/blob/main/docs/testing/execution.md)

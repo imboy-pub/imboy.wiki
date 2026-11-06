@@ -42,7 +42,7 @@ IMBoy 是可私有化部署的即时通讯平台，提供 REST、WebSocket、C2C
 | 后端 | [imboy](https://github.com/imboy-pub/imboy) |
 | Flutter 客户端 | [imboy-flutter](https://github.com/imboy-pub/imboy-flutter) |
 | React 管理后台 | [imboy-admin-frontend](https://github.com/imboy-pub/imboy-admin-frontend)，本地工作区目录为 `imboyadmin/` |
-| 数据库迁移库 | [erlang_migrate](https://gitee.com/imboy-pub/erlang_migrate) |
+| 数据库迁移库 | [erlang_migrate](https://github.com/imboy-pub/erlang_migrate) |
 
 ## 维护边界
 

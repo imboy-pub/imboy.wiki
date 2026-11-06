@@ -12,7 +12,7 @@
 git clone https://github.com/imboy-pub/imboy.git
 cd imboy/deploy
 cp .env.example .env
-$EDITOR .env          # 填写五个必填域名（两两不同；IMBOY_BASE_URL 必须恰为 https://<CS_WIDGET_DOMAIN>）、数据库口令等必需项
+$EDITOR .env          # 填写五个必填域名（两两不同；IMBOY_BASE_URL 必须恰为 https://<API_DOMAIN>）、数据库口令等必需项
 bash preflight.sh --edition community
 bash install.sh --edition community
 docker compose -f docker-compose.community.yml ps

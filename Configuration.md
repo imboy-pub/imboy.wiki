@@ -7,8 +7,8 @@
 | 场景 | 来源 |
 |---|---|
 | 生产部署 | [deploy/.env.example](https://github.com/imboy-pub/imboy/blob/main/deploy/.env.example) |
-| 本地运行 | `config/sys.local.config.example` + `IMBOYENV=local` |
-| 后端默认配置 | `config/sys.config`、`config/debug.config`、`config/cron.config` |
+| 本地运行 | 复制 `config/sys.config.example` 为 `config/sys.local.config` + `IMBOYENV=local` |
+| 后端默认配置 | `config/sys.config`、`config/debug.config`（`config/cron.config` 为已废弃示例，无模块读取） |
 | 客户端构建 | `imboyapp/example.env`、`--dart-define` |
 | 管理后台构建 | `imboyadmin` 的 Vite 环境变量 |
 
@@ -27,7 +27,7 @@ DC+Node组合须在所有发号实例间唯一；无持久化不保证同毫秒�
 
 ## 定时任务（ecron）
 
-周期作业统一在 `config/sys.config.example` 的 `{ecron, [...]}` 段定义（附件孤儿/待确认清理、B-06 支付对账、ops 周报、教学域 AI Worker/回收器等）。
+周期作业统一在 `config/sys.config.example` 的 `{ecron, [...]}` 段定义（附件孤儿/待确认清理、B-06 支付对账、B-10 红包过期退款、ops 周报、日程提醒派发、推送 token 清理等）。
 
 **键名约束（易错）**：当前 pin 的 ecron **v1.1.1**（以 git tag 为准；其 `ecron.app.src` 内 vsn 仍写 1.1.0，系上游未 bump 的疏漏）只消费 `local_jobs`（每节点各跑）或 `global_jobs`（集群单实例，依赖 global 注册与 quorum）两个键；写成 `{jobs, [...]}` 不报错但**整段静默不生效**。2026-09-09 之前入仓的作业块曾因此从未被调度过，已修正为 `local_jobs`（仓内全部作业均幂等/带守卫，双节点重复执行安全）。
 
