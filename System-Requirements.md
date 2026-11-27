@@ -20,7 +20,7 @@
 
 ## 端口和域名
 
-不要直接套用旧 Wiki 中的固定端口。生产端口、内部服务端口和反向代理路径以当前 `docker-compose.community.yml`（社区版）或交付的商务版编排、`.env.example` 和 Nginx 配置为准。
+不要直接套用旧 Wiki 中的固定端口。生产端口、内部服务端口和反向代理路径以当前仓根 `docker-compose.yml`（默认编排）或 `install.sh --site-compose` 交付编排、`.env.example` 和 Nginx 配置为准。
 
 ## 继续阅读
 

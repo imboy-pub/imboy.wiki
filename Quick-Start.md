@@ -13,13 +13,14 @@ git clone https://github.com/imboy-pub/imboy.git
 cd imboy/deploy
 cp .env.example .env
 $EDITOR .env          # 填写五个必填域名（两两不同；IMBOY_BASE_URL 必须恰为 https://<API_DOMAIN>）、数据库口令等必需项
-bash preflight.sh --edition community
-bash install.sh --edition community
-docker compose -f docker-compose.community.yml ps
-docker compose -f docker-compose.community.yml logs -f imboy_backend
+bash preflight.sh
+bash install.sh
+# 状态与日志（默认使用仓根 docker-compose.yml，项目名 imboy）
+docker compose --project-name imboy --profile prod --env-file .env -f ../docker-compose.yml ps
+docker compose --project-name imboy --profile prod --env-file .env -f ../docker-compose.yml logs -f imboy_backend
 ```
 
-商务版编排（`docker-compose.prod.yml` 等）不随开源仓分发，通过官方渠道获取后放入 `deploy/` 再部署；`install.sh --edition business` 会在文件缺失时提示。
+站点自有 Compose（`deploy/docker-compose.prod.yml` 等）不随开源仓分发，通过官方渠道获取后放入 `deploy/`，以 `bash install.sh --site-compose` 部署；文件缺失时安装器会提示。（2026-11 说明：`--edition` 参数与 `docker-compose.community.yml` 已随安装器统一改造移除，现行命令以本页与 `deploy/install.sh --help` 为准。）
 
 部署前请确认：
 
